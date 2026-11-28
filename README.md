@@ -10,9 +10,9 @@ How have Ghana's policy rate, short-term market rates and the cedi moved relativ
 
 ## Key findings
 
-1. **The policy cycle was sharp.** The policy rate rose from 14.5% in January 2022 to a 30% peak in mid-2023, then eased to 14% by March 2026.
+1. **The policy cycle was sharp.** The policy rate rose from 14.5% in January 2022 to a 30% peak in mid-2023, then eased to 14% by March 2026 and to 11% in November 2026.
 2. **The market was usually below the policy rate.** The 91-day T-bill rate was *above* the policy rate in only 12 of 95 months. Nine of those months run from June 2022 to February 2023, when the gap reached about 8.5 percentage points (December 2022).
-3. **The 2025 to 2026 gap is larger and longer than the 2022 overshoot.** The 91-day rate fell as much as about 14.7 points below the policy rate (August 2025). By October 2026 it was about 4.6% against a 14% policy rate.
+3. **The 2025 to 2026 gap is larger and longer than the 2022 overshoot.** The 91-day rate fell as much as about 14.7 points below the policy rate (August 2025). By October 2026 it was about 4.6% against a 14% policy rate. When the BoG cut the policy rate to 11% on 18 November 2026, it said market rates had been trading below the policy rate, so the effective stance was already lower than announced (press reports of the MPC announcement).
 4. **The yield curve inverted for one month only.** The 364-day rate was below the 91-day rate in February 2023 (about 0.76 points). The curve then steepened to a peak slope of about 7.4 points in April 2023 and was still about 5 points steep in November 2026.
 5. **The cedi was highly unstable in 2022.** The monthly average rate moved from 4.89 to 11.69 cedis per US dollar between January 2019 and October 2026. The largest monthly rise was about 28% (October 2022), followed by a fall of about 23% in December 2022. Year-on-year change peaked near 121% (November 2022), and 12-month volatility peaked at about 12% (February 2023).
 
@@ -37,7 +37,7 @@ All data comes from Bank of Ghana (BoG) web pages. Raw files are kept unedited i
 
 | File | Content | Coverage used |
 |---|---|---|
-| `Historical_Policy_Rate_Decisions__3_.xlsx` | MPC decisions and effective dates | 2002 to Sep 2026 (used from 2019) |
+| `Historical_Policy_Rate_Decisions__3_.xlsx` | MPC decisions and effective dates | 2002 to Sep 2026, plus the Nov 2026 decision added in Power Query (used from 2019) |
 | `Treasury_Bill_Rates.xlsx` | Weekly auction results for bills, notes and bonds | 91, 182 and 364-day bills, Jan 2019 to Nov 2026 |
 | `Monthly_Exchange_Rates.xlsx` | Interbank rates, USD, GBP, EUR | Monthly averages, Jan 2019 to Oct 2026 |
 | `Monthly_Interest_Rates.xlsx` | Lending and deposit rates | Collected but **not used** (see limitations) |
@@ -55,7 +55,7 @@ Download dates:
 ## Method
 
 **Power Query**
-- Policy rate: converted text dates to dates and forward-filled the stepped rate to every month, using the rate in force at month-end. The BoG's published table lists Meeting 127 (24 to 26 Nov 2025) with an effective date of 18 Sep 2025, which is before the meeting took place, so I treated it as effective on 26 Nov 2025 (the last day of the meeting). This correction does not change any headline figure.
+- Policy rate: converted text dates to dates and forward-filled the stepped rate to every month, using the rate in force at month-end. The BoG's published table lists Meeting 127 (24 to 26 Nov 2025) with an effective date of 18 Sep 2025, which is before the meeting took place, so I treated it as effective on 26 Nov 2025 (the last day of the meeting). This correction does not change any headline figure. The downloaded table ends at the September 2026 meeting (14%). The 133rd MPC decision (16 to 18 Nov 2026, 14% to 11%) was added as an extra row in Power Query from press reports of the announcement, treated as effective 18 Nov 2026; check the BoG table for the official effective date.
 - T-bills: kept the 91, 182 and 364-day bills, removed exact duplicate rows (the 10 Feb 2025 auction appears twice for the 91 and 182-day bills), and averaged weekly auction rates into monthly values.
 - Exchange rates: kept monthly averages, unpivoted the month columns, and built dates from year and month.
 
